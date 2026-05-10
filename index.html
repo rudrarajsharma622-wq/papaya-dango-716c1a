@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Triangles Quiz</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #ffe6f0, #fff0f5);
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    margin: 50px auto;
+    width: 60%;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #ff3385;
+}
+
+.subtitle {
+    color: #666;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    background: #ff66a3;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff3385;
+    transform: scale(1.05);
+}
+
+#timer {
+    font-size: 20px;
+    color: #ff0066;
+    font-weight: bold;
+}
+
+.card {
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+}
+.skip {
+    background:#fff0f5;
+}
+.normal {
+    background:#f9f9f9;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎀 Class 10 Triangles Quiz</h1>
+<p class="subtitle">Choose your level and test your knowledge</p>
+
+<div id="timer">Time: 00:00</div>
+
+<div class="container">
+
+<div id="levels">
+<button onclick="startQuiz('easy')">🟢 Easy</button>
+<button onclick="startQuiz('normal')">🟡 Normal</button>
+<button onclick="startQuiz('hard')">🔴 Hard</button>
+</div>
+
+<div id="quiz"></div>
+
+<button onclick="nextQuestion()" id="nextBtn" style="display:none;">Next</button>
+
+<div id="result"></div>
+
+<button onclick="goBack()" id="backBtn" style="display:none;">⬅ Back</button>
+
+</div>
+
+<script>
+
+let questions = {
+easy: [
+{q:"Sum of angles of triangle?", options:["90°","180°","360°","270°"], answer:"180°"},
+{q:"Equilateral triangle angle?", options:["30°","45°","60°","90°"], answer:"60°"},
+{q:"Triangle sides count?", options:["2","3","4","5"], answer:"3"},
+{q:"Largest angle opposite?", options:["Small side","Large side","Equal","None"], answer:"Large side"},
+{q:"Right triangle angle?", options:["45°","60°","90°","120°"], answer:"90°"},
+{q:"Isosceles triangle?", options:["All equal","2 equal","None","All diff"], answer:"2 equal"},
+{q:"Acute triangle?", options:["All <90°","One >90°","All =90°","None"], answer:"All <90°"},
+{q:"Hypotenuse is?", options:["Smallest","Largest","Middle","None"], answer:"Largest"},
+{q:"Triangle angles count?", options:["1","2","3","4"], answer:"3"},
+{q:"Perimeter means?", options:["Sum sides","Area","Multiply","None"], answer:"Sum sides"},
+{q:"Exterior angle?", options:["Sum of opposite","Same","Half","None"], answer:"Sum of opposite"},
+{q:"Polygon?", options:["Yes","No","Maybe","None"], answer:"Yes"},
+{q:"Interior angle?", options:["Inside","Outside","Side","None"], answer:"Inside"},
+{q:"Smallest side opposite?", options:["Small angle","Large angle","None","Equal"], answer:"Small angle"},
+{q:"Triangle vertices?", options:["2","3","4","5"], answer:"3"},
+{q:"Equilateral sides?", options:["Equal","Different","None","2 equal"], answer:"Equal"},
+{q:"Right triangle sides?", options:["Legs","Edges","None","Radius"], answer:"Legs"},
+{q:"Angle sum?", options:["180°","90°","360°","None"], answer:"180°"},
+{q:"Obtuse triangle?", options:["One >90°","All <90°","None","All 90°"], answer:"One >90°"},
+{q:"Triangle type?", options:["Polygon","Circle","Line","None"], answer:"Polygon"}
+],
+
+normal: [
+{q:"Similar triangles have?", options:["Equal","Proportional","None","Same area"], answer:"Proportional"},
+{q:"AAA rule?", options:["Similarity","Congruence","None","Area"], answer:"Similarity"},
+{q:"Pythagoras theorem?", options:["a²+b²=c²","a+b=c","None","a²=b²"], answer:"a²+b²=c²"},
+{q:"Hypotenuse?", options:["Largest","Small","None","Equal"], answer:"Largest"},
+{q:"Area ratio?", options:["Square","Same","Cube","None"], answer:"Square"},
+{q:"Congruent triangles?", options:["Same size","Shape","None","Area"], answer:"Same size"},
+{q:"SSS rule?", options:["Congruence","Similarity","None","Area"], answer:"Congruence"},
+{q:"AA rule?", options:["Similarity","Congruence","None","Area"], answer:"Similarity"},
+{q:"Median?", options:["Vertex-midpoint","Side","None","Angle"], answer:"Vertex-midpoint"},
+{q:"Altitude?", options:["Height","Base","Side","None"], answer:"Height"},
+{q:"Similar triangles shape?", options:["Same","Diff","None","Random"], answer:"Same"},
+{q:"Ratio constant?", options:["Yes","No","None","Random"], answer:"Yes"},
+{q:"3,4,5 triangle?", options:["Right","Equilateral","None","Iso"], answer:"Right"},
+{q:"Perimeter ratio?", options:["Side ratio","Square","None","Cube"], answer:"Side ratio"},
+{q:"Equal triangles?", options:["Congruent","Similar","None","Random"], answer:"Congruent"},
+{q:"Bisector?", options:["Angle","Side","None","Area"], answer:"Angle"},
+{q:"Scale factor?", options:["Ratio","Sum","None","Product"], answer:"Ratio"},
+{q:"Area formula?", options:["1/2bh","bh","None","b+h"], answer:"1/2bh"},
+{q:"Similar triangles?", options:["Angles equal","Sides equal","None","Area"], answer:"Angles equal"},
+{q:"Right triangle?", options:["90°","45°","None","60°"], answer:"90°"}
+],
+
+hard: [
+{q:"Side ratio 2:3 area ratio?", options:["4:9","2:3","8:27","None"], answer:"4:9"},
+{q:"6,8 sides hypotenuse?", options:["10","12","14","None"], answer:"10"},
+{q:"Area ratio 9:16 side ratio?", options:["3:4","9:16","None","81:256"], answer:"3:4"},
+{q:"5,12,13 triangle?", options:["Right","Iso","None","Equi"], answer:"Right"},
+{q:"Perimeter ratio?", options:["Side ratio","Square","None","Cube"], answer:"Side ratio"},
+{q:"Enlarged 2 times area?", options:["4x","2x","None","8x"], answer:"4x"},
+{q:"Altitude ratio?", options:["Side ratio","Square","None","Cube"], answer:"Side ratio"},
+{q:"If side doubled perimeter?", options:["Double","Same","None","Square"], answer:"Double"},
+{q:"Area 16 scale 2?", options:["64","32","None","16"], answer:"64"},
+{q:"Similar triangles?", options:["Angles equal","Sides equal","None","Area"], answer:"Angles equal"},
+{q:"Hypotenuse opposite?", options:["90°","45°","None","60°"], answer:"90°"},
+{q:"Median ratio?", options:["Side ratio","Square","None","Cube"], answer:"Side ratio"},
+{q:"Base same area depends?", options:["Height","Side","None","Angle"], answer:"Height"},
+{q:"Right triangle sum?", options:["180°","90°","None","360°"], answer:"180°"},
+{q:"Square relation used?", options:["Area","Perimeter","None","Angle"], answer:"Area"},
+{q:"Similar factor?", options:["Constant","Random","None","Variable"], answer:"Constant"},
+{q:"Angle 90° triangle?", options:["Right","Iso","None","Acute"], answer:"Right"},
+{q:"Height relation?", options:["Side ratio","Square","None","Cube"], answer:"Side ratio"},
+{q:"Scale factor 3 area?", options:["9x","3x","None","27x"], answer:"9x"},
+{q:"Area formula?", options:["1/2bh","bh","None","b+h"], answer:"1/2bh"}
+]
+};
+
+let level,index,score,answers;
+let time=0,timer;
+
+function getTime(l){return l=="easy"?600:l=="normal"?900:1200;}
+
+function startQuiz(l){
+level=l;index=0;score=0;answers=[];
+document.getElementById("levels").style.display="none";
+document.getElementById("nextBtn").style.display="inline-block";
+time=getTime(l);startTimer();showQ();
+}
+
+function showQ(){
+let q=questions[level][index];
+document.getElementById("quiz").innerHTML=`
+<h3>Question ${index+1}/20</h3>
+<p>${q.q}</p>
+${q.options.map(o=>`<input type="radio" name="ans" value="${o}"> ${o}<br>`).join("")}`;
+}
+
+function nextQuestion(){
+let sel=document.querySelector('input[name="ans"]:checked');
+if(sel){answers[index]=sel.value;if(sel.value===questions[level][index].answer)score++;}
+index++;if(index<20)showQ();else showResult();
+}
+
+function showResult(){
+clearInterval(timer);
+document.getElementById("quiz").innerHTML="";
+document.getElementById("nextBtn").style.display="none";
+
+let html=`<h2>🎉 THANK YOU!</h2><h3>Your Score: ${score}/20</h3><hr>`;
+
+questions[level].forEach((q,i)=>{
+if(!answers[i]){
+html+=`<div class="card skip">
+<b>Q${i+1}:</b> ${q.q}<br>
+💌 You skipped question no. ${i+1}<br>
+✅ Answer: ${q.answer}
+</div>`;
+}else{
+html+=`<div class="card normal">
+<b>Q${i+1}:</b> ${q.q}<br>
+Your: ${answers[i]}<br>
+✅ Answer: ${q.answer}
+</div>`;
+}
+});
+
+document.getElementById("result").innerHTML=html;
+document.getElementById("backBtn").style.display="inline-block";
+}
+
+function goBack(){location.reload();}
+
+function startTimer(){
+clearInterval(timer);
+timer=setInterval(()=>{
+let m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").innerText=`Time: ${m}:${s<10?"0":""}${s}`;
+time--;if(time<0)showResult();
+},1000);
+}
+
+</script>
+
+</body>
+</html>
